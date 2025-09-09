@@ -67,9 +67,10 @@ const config: Config = {
       title: 'Flowhive Docs',
       logo: {
         alt: 'Flowhive Logo',
-        src: 'img/flowhive_logo_white.png',
+        src: 'img/flowhive_logo_full.png', // Dark logo for light mode
+        srcDark: 'img/flowhive_logo_white.png', // White logo for dark mode
         height: 32,
-        width: 32,
+        width: 'auto',
       },
       items: [
         {
