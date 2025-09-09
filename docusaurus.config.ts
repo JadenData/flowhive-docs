@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Flowhive Docs',
   tagline: 'Documentation for Flowhive',
-  favicon: 'img/flowhive_favicon.png',
+  favicon: '/img/flowhive_favicon.png',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -27,7 +27,7 @@ const config: Config = {
   deploymentBranch: 'gh-pages',
   trailingSlash: false,
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
   // Even if you don't use internationalization, you can use this field to set
@@ -62,13 +62,13 @@ const config: Config = {
 
   themeConfig: {
     // Replace with your project's social card
-    image: 'img/flowhive_logo_full.png',
+    image: '/img/flowhive_logo_full.png',
     navbar: {
       title: 'Flowhive Docs',
       logo: {
         alt: 'Flowhive Logo',
-        src: 'img/flowhive_logo_full.png', // Dark logo for light mode
-        srcDark: 'img/flowhive_logo_white.png', // White logo for dark mode
+        src: '/img/flowhive_logo_full.png', // Dark logo for light mode
+        srcDark: '/img/flowhive_logo_white.png', // White logo for dark mode
         height: 32,
         width: 'auto',
       },

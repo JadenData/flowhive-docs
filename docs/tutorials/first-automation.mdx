@@ -89,15 +89,15 @@ Our automation will have these steps:
 2. Select "Data Processing" > "Extract Email Data"
 3. Configure extraction:
    - Extract: Subject, Sender, Body (first 200 characters)
-   - Store in variables: email_subject, email_sender, email_content
+   - Store in variables: `email_subject`, `email_sender`, `email_content`
 
 ### Add Task Creation
 1. Add another action after data extraction
 2. Select your project management tool
 3. Choose "Create Task/Card"
 4. Configure task creation:
-   - Title: Use variable `email_subject`
-   - Description: Combine `email_sender` and `email_content`
+   - Title: Use variable `&#123;&#123;email_subject&#125;&#125;`
+   - Description: Combine `&#123;&#123;email_sender&#125;&#125;` and `&#123;&#123;email_content&#125;&#125;`
    - Assign to: Your project management workspace/board
    - Priority: High (since it's urgent/priority)
 
@@ -106,7 +106,7 @@ Our automation will have these steps:
 2. Select "Notifications" > "Send Message"
 3. Configure notification:
    - Channel/Email: Your preferred notification method
-   - Message: "New urgent task created from email: {email_subject}"
+   - Message: "New urgent task created from email: &#123;&#123;email_subject&#125;&#125;"
 
 ## Step 4: Test Your Automation
 
