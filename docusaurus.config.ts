@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Flowhive Docs',
   tagline: 'Documentation for Flowhive',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/flowhive_favicon.png',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -62,12 +62,14 @@ const config: Config = {
 
   themeConfig: {
     // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'img/flowhive_logo_full.png',
     navbar: {
       title: 'Flowhive Docs',
       logo: {
         alt: 'Flowhive Logo',
-        src: 'img/logo.svg',
+        src: 'img/flowhive_logo_white.png',
+        height: 32,
+        width: 32,
       },
       items: [
         {

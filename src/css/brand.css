@@ -1,0 +1,45 @@
+/* Flowhive Design Tokens */
+:root {
+  --fh-primary: #222223;
+  --fh-secondary: #F5A825;
+  --fh-success: #222223;
+  --fh-warning: #D9C575;
+  --fh-destructive: #EB6249;
+  --fh-info: #636363;
+  --fh-black: #000000;
+  --fh-white: #FFFFFF;
+  --fh-paper: #DBD8CF;
+}
+
+/* Typography */
+:root {
+  --ifm-font-family-base: "Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif";
+  --ifm-font-family-monospace: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace";
+  --ifm-line-height-base: 1.6;
+}
+
+/* Brand Colors for Docusaurus */
+:root {
+  --ifm-color-primary: var(--fh-secondary);
+  --ifm-color-primary-dark: #dd9520;
+  --ifm-color-primary-darker: #d08e1e;
+  --ifm-color-primary-darkest: #ab7519;
+  --ifm-color-primary-light: #f7bb2a;
+  --ifm-color-primary-lighter: #f8c22c;
+  --ifm-color-primary-lightest: #fbd52f;
+  --ifm-background-color: var(--fh-white);
+  --ifm-background-surface-color: var(--fh-paper);
+}
+
+/* Dark mode adjustments */
+[data-theme='dark'] {
+  --ifm-color-primary: var(--fh-secondary);
+  --ifm-color-primary-dark: #dd9520;
+  --ifm-color-primary-darker: #d08e1e;
+  --ifm-color-primary-darkest: #ab7519;
+  --ifm-color-primary-light: #f7bb2a;
+  --ifm-color-primary-lighter: #f8c22c;
+  --ifm-color-primary-lightest: #fbd52f;
+  --ifm-background-color: #1b1b1f;
+  --ifm-background-surface-color: #242529;
+}

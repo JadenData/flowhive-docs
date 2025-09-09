@@ -25,12 +25,14 @@ export default function Home(): JSX.Element {
         .fh-hero {
           position: relative;
           overflow: hidden;
-          padding: 6rem 0 4.5rem;
+          padding: 8rem 0 6rem;
           background:
-            radial-gradient(60% 60% at 50% 35%,
-              color-mix(in oklab, var(--fh-secondary) 18%, transparent),
-              transparent 60%),
-            var(--fh-white);
+            radial-gradient(ellipse 80% 50% at 50% 20%,
+              color-mix(in oklab, var(--fh-secondary) 15%, transparent),
+              transparent 70%),
+            linear-gradient(135deg,
+              var(--fh-white) 0%,
+              color-mix(in oklab, var(--fh-paper) 30%, var(--fh-white) 70%) 100%);
         }
         .fh-hero-inner {
           max-width: 1100px;
@@ -43,10 +45,11 @@ export default function Home(): JSX.Element {
         }
         .fh-hero h1 {
           margin: 0 0 1rem 0;
-          font-size: clamp(2.25rem, 4vw, 3.25rem);
-          line-height: 1.1;
+          font-size: clamp(2.5rem, 5vw, 4rem);
+          line-height: 1.05;
           color: var(--fh-primary);
-          letter-spacing: -0.02em;
+          letter-spacing: -0.03em;
+          font-weight: 700;
         }
         .fh-hero p {
           margin: 0 0 1.75rem 0;
@@ -72,24 +75,47 @@ export default function Home(): JSX.Element {
           background: var(--fh-secondary);
           color: #111;
           border-color: color-mix(in oklab, var(--fh-secondary) 70%, #000 30%);
+          font-size: 1rem;
+          padding: .8rem 1.5rem;
+          box-shadow: 0 4px 12px color-mix(in oklab, var(--fh-secondary) 25%, transparent);
+        }
+        .fh-btn--primary:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 6px 20px color-mix(in oklab, var(--fh-secondary) 35%, transparent);
         }
         .fh-btn--ghost {
           background: var(--fh-white);
           color: var(--fh-primary);
           border-color: color-mix(in oklab, var(--fh-primary) 18%, transparent);
+          font-size: 1rem;
+          padding: .8rem 1.5rem;
+        }
+        .fh-btn--ghost:hover {
+          background: color-mix(in oklab, var(--fh-paper) 50%, var(--fh-white) 50%);
+          transform: translateY(-1px);
         }
 
         .fh-hex {
-          width: 56px;
-          height: 56px;
+          width: 80px;
+          height: 80px;
           color: var(--fh-secondary);
           opacity: .9;
+          filter: drop-shadow(0 4px 8px color-mix(in oklab, var(--fh-secondary) 20%, transparent));
         }
 
         .fh-section {
           max-width: 1100px;
           margin: 0 auto;
-          padding: 3rem 1.25rem 4rem;
+          padding: 4rem 1.25rem 5rem;
+          position: relative;
+        }
+        .fh-section:first-of-type {
+          background: var(--fh-white);
+        }
+        .fh-section:last-of-type {
+          background: linear-gradient(180deg, var(--fh-white) 0%, color-mix(in oklab, var(--fh-paper) 40%, var(--fh-white) 60%) 100%);
+          margin-top: -2rem;
+          padding-top: 6rem;
         }
         .fh-grid {
           display: grid;
@@ -101,39 +127,44 @@ export default function Home(): JSX.Element {
           .fh-grid { grid-template-columns: 1fr; }
         }
         .fh-card {
-          background: var(--fh-paper);
-          border: 1px solid color-mix(in oklab, var(--fh-primary) 12%, transparent);
-          border-radius: 12px;
-          padding: 1.1rem;
-          transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+          background: var(--fh-white);
+          border: 1px solid color-mix(in oklab, var(--fh-primary) 8%, transparent);
+          border-radius: 16px;
+          padding: 1.5rem;
+          transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+          box-shadow: 0 2px 8px rgba(0,0,0,.04);
         }
         .fh-card:hover {
-          transform: translateY(-2px);
-          border-color: color-mix(in oklab, var(--fh-secondary) 35%, transparent);
-          box-shadow: 0 10px 30px rgba(0,0,0,.08);
+          transform: translateY(-3px);
+          border-color: color-mix(in oklab, var(--fh-secondary) 40%, transparent);
+          box-shadow: 0 12px 40px rgba(0,0,0,.12);
         }
         .fh-card h3 {
-          margin: .25rem 0 .35rem;
-          font-size: 1.05rem;
+          margin: .25rem 0 .75rem;
+          font-size: 1.125rem;
+          font-weight: 600;
           display: flex;
           align-items: center;
           gap: .5rem;
+          color: var(--fh-primary);
         }
         .fh-card p {
           margin: 0;
-          color: color-mix(in oklab, var(--fh-primary) 80%, #666 20%);
-          font-size: .98rem;
+          color: color-mix(in oklab, var(--fh-primary) 75%, #666 25%);
+          font-size: 1rem;
+          line-height: 1.5;
         }
         .fh-card a {
           color: var(--fh-primary);
           text-decoration: none;
         }
         .fh-kicker {
-          font-size: .75rem;
-          font-weight: 700;
-          letter-spacing: .12em;
-          color: color-mix(in oklab, var(--fh-primary) 60%, #888 40%);
+          font-size: .8rem;
+          font-weight: 600;
+          letter-spacing: .08em;
+          color: color-mix(in oklab, var(--fh-secondary) 80%, var(--fh-primary) 20%);
           text-transform: uppercase;
+          margin-bottom: .5rem;
         }
         .fh-list {
           display: grid;
