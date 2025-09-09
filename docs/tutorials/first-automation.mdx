@@ -1,0 +1,231 @@
+---
+title: First Automation Tutorial
+description: Create your first Flowhive automation with step-by-step guidance from trigger to deployment
+---
+
+# Your First Automation
+
+Welcome to your first Flowhive automation tutorial! In this guide, we'll create a simple but powerful automation that demonstrates the core concepts of the platform.
+
+## What We'll Build
+
+We'll create an automation that:
+1. Monitors a Gmail inbox for new emails with specific keywords
+2. Extracts relevant information from those emails
+3. Creates a task in your project management tool
+4. Sends a confirmation notification
+
+This automation combines email monitoring, data extraction, task creation, and notifications - a common pattern in business process automation.
+
+## Prerequisites
+
+Before we begin, make sure you have:
+- A Flowhive account with Pro plan or higher
+- Access to Gmail (for email monitoring)
+- A project management tool like Trello or Asana
+- Slack or email for notifications
+
+## Step 1: Create Your Workspace
+
+### Access Flowhive Dashboard
+1. Log in to your Flowhive account
+2. Navigate to your dashboard
+3. Click "Create New Workspace" if you don't have one
+4. Name your workspace "Tutorial Workspace"
+5. Invite any team members (optional)
+
+### Set Up Integrations
+Before building the automation, we need to connect our tools:
+
+#### Gmail Integration
+1. Go to Settings > Integrations
+2. Find and click "Gmail"
+3. Click "Connect"
+4. Authorize Flowhive to access your Gmail account
+5. Grant the necessary permissions for reading emails
+
+#### Project Management Integration
+1. Find your preferred project management tool (Trello, Asana, etc.)
+2. Click "Connect" and follow the authorization process
+3. Select the workspace/board you want to use
+
+#### Notification Integration
+1. Connect Slack or configure email notifications
+2. Set up the channel or email address for notifications
+
+## Step 2: Design Your Automation
+
+### Define the Workflow
+Our automation will have these steps:
+1. **Trigger**: New email arrives with specific keywords
+2. **Action 1**: Extract information from the email
+3. **Action 2**: Create a task in project management
+4. **Action 3**: Send confirmation notification
+
+### Workflow Logic
+- **Trigger Condition**: Email contains "urgent" or "priority"
+- **Data Extraction**: Pull subject, sender, and key content
+- **Task Creation**: Create task with extracted information
+- **Notification**: Confirm task creation
+
+## Step 3: Build the Automation
+
+### Open Workflow Builder
+1. Go to "Automations" in your sidebar
+2. Click "Create New Automation"
+3. Choose "Start from Scratch"
+4. Name it "Email to Task Automation"
+
+### Add the Email Trigger
+1. Click "Add Trigger" in the workflow canvas
+2. Select "Email" > "New Email Received"
+3. Configure the trigger:
+   - Email account: Your connected Gmail
+   - Keywords: "urgent, priority" (comma-separated)
+   - Check interval: Every 5 minutes
+
+### Add Data Extraction
+1. Click "Add Action" after the trigger
+2. Select "Data Processing" > "Extract Email Data"
+3. Configure extraction:
+   - Extract: Subject, Sender, Body (first 200 characters)
+   - Store in variables: email_subject, email_sender, email_content
+
+### Add Task Creation
+1. Add another action after data extraction
+2. Select your project management tool
+3. Choose "Create Task/Card"
+4. Configure task creation:
+   - Title: Use variable `email_subject`
+   - Description: Combine `email_sender` and `email_content`
+   - Assign to: Your project management workspace/board
+   - Priority: High (since it's urgent/priority)
+
+### Add Notification
+1. Add a final action for confirmation
+2. Select "Notifications" > "Send Message"
+3. Configure notification:
+   - Channel/Email: Your preferred notification method
+   - Message: "New urgent task created from email: {email_subject}"
+
+## Step 4: Test Your Automation
+
+### Enable Testing Mode
+1. Click "Test Mode" in the workflow builder
+2. The system will simulate the workflow without real actions
+3. Review each step's output and data flow
+
+### Send Test Email
+1. Send yourself an email containing "urgent" in the subject
+2. Wait for the check interval (or manually trigger)
+3. Check the test results in Flowhive
+4. Verify that each step processed correctly
+
+### Debug and Refine
+- Check for any errors in the test results
+- Adjust data extraction if information isn't captured properly
+- Modify notification messages for clarity
+- Test edge cases (different email formats, etc.)
+
+## Step 5: Deploy Your Automation
+
+### Final Configuration
+1. Exit test mode
+2. Review all configuration settings
+3. Set up error handling:
+   - Add error notification if task creation fails
+   - Configure retry logic for failed steps
+
+### Activate Automation
+1. Click "Deploy" in the workflow builder
+2. Choose deployment options:
+   - Immediate activation
+   - Scheduled activation
+   - Gradual rollout
+3. Monitor the deployment status
+
+### Monitor Performance
+1. Go to the automation dashboard
+2. View real-time execution metrics
+3. Set up alerts for failures or performance issues
+4. Review execution logs for troubleshooting
+
+## Step 6: Advanced Enhancements
+
+### Add Intelligence
+- Use AI to categorize emails automatically
+- Implement smart routing based on content analysis
+- Add sentiment analysis for priority determination
+
+### Improve Reliability
+- Add duplicate detection to prevent duplicate tasks
+- Implement rate limiting to handle email floods
+- Add data validation before task creation
+
+### Scale the Automation
+- Create multiple similar automations for different email types
+- Add team member assignment based on email content
+- Integrate with additional tools (CRM, calendar, etc.)
+
+## Troubleshooting Common Issues
+
+### Email Not Detected
+- Check keyword matching (case sensitivity)
+- Verify Gmail integration permissions
+- Confirm email arrives in the monitored inbox
+
+### Task Creation Fails
+- Verify project management tool connection
+- Check workspace/board permissions
+- Validate data format compatibility
+
+### Notifications Not Sent
+- Confirm notification service connection
+- Check spam folders for email notifications
+- Verify Slack channel permissions
+
+## Best Practices
+
+### Automation Design
+- Keep workflows simple and focused
+- Use clear, descriptive names for all components
+- Document the purpose and logic of each automation
+- Test thoroughly before production deployment
+
+### Maintenance
+- Regularly review automation performance
+- Update integrations when tools change
+- Monitor for changes in email or API formats
+- Archive unused automations to keep workspace clean
+
+### Security
+- Use read-only permissions where possible
+- Regularly rotate API keys and tokens
+- Monitor for unusual automation activity
+- Implement proper error handling and logging
+
+## What's Next?
+
+Congratulations on creating your first Flowhive automation! Here are some next steps:
+
+### Explore More Features
+- **Advanced Triggers**: Schedule-based and webhook triggers
+- **Complex Logic**: Conditional branching and loops
+- **Data Transformations**: Advanced data processing and formatting
+- **Multi-step Workflows**: Chain multiple automations together
+
+### Build More Automations
+- **Social Media Management**: Automate social media posting and monitoring
+- **Customer Support**: Route support tickets based on content
+- **Data Synchronization**: Keep data synchronized across multiple tools
+- **Report Generation**: Automate report creation and distribution
+
+### Join the Community
+- Share your automation in the Flowhive community
+- Learn from other users' automation examples
+- Get feedback and suggestions for improvement
+- Stay updated with new features and capabilities
+
+---
+
+**🎉 You're now a Flowhive automation creator!** Your first automation is live and working. Continue exploring the platform to discover more powerful automation possibilities.
